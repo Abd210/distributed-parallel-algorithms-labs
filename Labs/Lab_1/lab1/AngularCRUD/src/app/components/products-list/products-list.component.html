@@ -1,0 +1,66 @@
+<div class="container py-4">
+  <div class="row">
+    <div class="col-lg-6 mb-4">
+      <div class="card h-100">
+        <div class="card-header">
+          <h3 class="mb-0">Products</h3>
+          <small class="text-muted">Search, browse, and manage your inventory.</small>
+        </div>
+
+        <div class="card-body">
+          <div class="input-group mb-3">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Search by name"
+              [(ngModel)]="name"
+            />
+            <div class="input-group-append">
+              <button class="btn btn-outline-primary" type="button" (click)="searchName()">
+                Search
+              </button>
+            </div>
+          </div>
+
+          <ul class="list-group">
+            <li
+              class="list-group-item d-flex justify-content-between align-items-center"
+              *ngFor="let product of products; let i = index"
+              [class.active]="i == currentIndex"
+              (click)="setActiveProduct(product, i)"
+            >
+              <span>
+                <strong>{{ product.name }}</strong>
+                <span class="ml-2 badge" [ngClass]="product.inStock ? 'badge-success' : 'badge-warning'">
+                  {{ product.inStock ? 'In stock' : 'Out' }}
+                </span>
+              </span>
+              <span class="text-muted">{{ product.price | number: '1.2-2' }}</span>
+            </li>
+          </ul>
+
+          <div class="d-flex justify-content-between align-items-center mt-3">
+            <button class="btn btn-sm btn-outline-danger" (click)="removeAllProducts()">
+              Remove all
+            </button>
+            <button class="btn btn-sm btn-outline-secondary" (click)="refreshList()">
+              Refresh
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-6 mb-4">
+      <div class="card h-100">
+        <div class="card-header">
+          <h3 class="mb-0">Details</h3>
+          <small class="text-muted">Select a product to preview.</small>
+        </div>
+        <div class="card-body">
+          <app-product-details [viewMode]="true" [currentProduct]="currentProduct"></app-product-details>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

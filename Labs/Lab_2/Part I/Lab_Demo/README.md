@@ -7,6 +7,6 @@ This folder contains the **demo code that appears in the PDF**: a client-server 
 From `Lab_Demo`:
 
 ```bash
-javac reservation/*.java
+javac reservation/*.java 
 java reservation.ReservationsMain
 ```

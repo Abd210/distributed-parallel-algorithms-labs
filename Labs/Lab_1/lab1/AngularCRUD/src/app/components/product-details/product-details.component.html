@@ -1,0 +1,112 @@
+<div *ngIf="viewMode; else editable">
+  <div *ngIf="currentProduct.id">
+    <h4>Product</h4>
+    <div><strong>Name:</strong> {{ currentProduct.name }}</div>
+    <div><strong>Description:</strong> {{ currentProduct.description }}</div>
+    <div><strong>Price:</strong> {{ currentProduct.price | number: '1.2-2' }}</div>
+    <div>
+      <strong>Status:</strong>
+      <span class="badge" [ngClass]="currentProduct.inStock ? 'badge-success' : 'badge-warning'">
+        {{ currentProduct.inStock ? "In Stock" : "Out of Stock" }}
+      </span>
+    </div>
+
+    <a class="btn btn-sm btn-outline-primary mt-3" routerLink="/products/{{ currentProduct.id }}">
+      Edit
+    </a>
+  </div>
+
+  <div *ngIf="!currentProduct">
+    <br />
+    <p>Please click on a product...</p>
+  </div>
+</div>
+
+<ng-template #editable>
+  <div *ngIf="currentProduct.id" class="edit-form">
+    <h4>Edit Product</h4>
+
+    <form>
+      <div class="form-group">
+        <label for="name">Name</label>
+        <input
+          type="text"
+          class="form-control"
+          id="name"
+          [(ngModel)]="currentProduct.name"
+          name="name"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <input
+          type="text"
+          class="form-control"
+          id="description"
+          [(ngModel)]="currentProduct.description"
+          name="description"
+        />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group col-md-6">
+          <label for="price">Price</label>
+          <input
+            type="number"
+            class="form-control"
+            id="price"
+            [(ngModel)]="currentProduct.price"
+            name="price"
+            min="0"
+            step="0.01"
+          />
+        </div>
+        <div class="form-group col-md-6 d-flex align-items-end">
+          <div class="custom-control custom-switch">
+            <input
+              type="checkbox"
+              class="custom-control-input"
+              id="inStockEdit"
+              [(ngModel)]="currentProduct.inStock"
+              name="inStock"
+            />
+            <label class="custom-control-label" for="inStockEdit">In stock</label>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <div class="d-flex flex-wrap">
+      <button
+        class="btn btn-sm btn-outline-secondary mr-2"
+        *ngIf="currentProduct.inStock"
+        (click)="updateInStock(false)"
+      >
+        Mark out of stock
+      </button>
+      <button
+        *ngIf="!currentProduct.inStock"
+        class="btn btn-sm btn-outline-secondary mr-2"
+        (click)="updateInStock(true)"
+      >
+        Mark in stock
+      </button>
+
+      <button class="btn btn-sm btn-danger mr-2" (click)="deleteProduct()">
+        Delete
+      </button>
+
+      <button type="submit" class="btn btn-sm btn-primary" (click)="updateProduct()">
+        Save changes
+      </button>
+    </div>
+
+    <p class="mt-3 mb-0">{{ message }}</p>
+  </div>
+
+  <div *ngIf="!currentProduct.id">
+    <br />
+    <p>Cannot access this product...</p>
+  </div>
+</ng-template>

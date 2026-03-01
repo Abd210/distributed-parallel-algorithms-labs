@@ -1,0 +1,11 @@
+bin/
+*.exe
+*.exp
+*.lib
+*.obj
+*.pdb
+*.ilk
+*.o
+*.a
+*.out
+build/

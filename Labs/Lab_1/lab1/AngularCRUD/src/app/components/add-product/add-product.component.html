@@ -1,0 +1,78 @@
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-md-10 col-lg-7">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="mb-0">Add Product</h3>
+          <small class="text-muted">Create a new item for your catalog.</small>
+        </div>
+
+        <div class="card-body submit-form">
+          <div *ngIf="!submitted">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input
+                type="text"
+                class="form-control"
+                id="name"
+                required
+                [(ngModel)]="product.name"
+                name="name"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="description">Description</label>
+              <input
+                class="form-control"
+                id="description"
+                required
+                [(ngModel)]="product.description"
+                name="description"
+              />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group col-md-6">
+                <label for="price">Price</label>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="price"
+                  required
+                  [(ngModel)]="product.price"
+                  name="price"
+                  min="0"
+                  step="0.01"
+                />
+              </div>
+              <div class="form-group col-md-6 d-flex align-items-end">
+                <div class="custom-control custom-switch">
+                  <input
+                    type="checkbox"
+                    class="custom-control-input"
+                    id="inStock"
+                    [(ngModel)]="product.inStock"
+                    name="inStock"
+                  />
+                  <label class="custom-control-label" for="inStock">In stock</label>
+                </div>
+              </div>
+            </div>
+
+            <button (click)="saveProduct()" class="btn btn-primary">
+              Create Product
+            </button>
+          </div>
+
+          <div *ngIf="submitted">
+            <h4 class="mb-3">Product was created successfully!</h4>
+            <button class="btn btn-outline-primary" (click)="newProduct()">
+              Add another
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

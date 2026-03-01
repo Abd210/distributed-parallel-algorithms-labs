@@ -1,0 +1,9 @@
+# Java build artifacts
+*.class
+
+# Server-side stored uploads and index
+server_storage/
+
+# OS / tooling
+.DS_Store
+Thumbs.db
